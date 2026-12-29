@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+captures/
+*storage_state*.json
+*storageState*.json
+.auth/
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+dist/
+
+# Contains real asset names
+evals/*
+
