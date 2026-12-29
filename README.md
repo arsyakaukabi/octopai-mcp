@@ -4,35 +4,30 @@ A read-only MCP server that lets an AI agent search your organization's data ass
 
 Unofficial: not made or supported by Cloudera. It uses some undocumented Octopai endpoints, which can change. It has been tested on one tenant.
 
-## Set up
+## Install
 
-You need [uv](https://docs.astral.sh/uv/) and an Octopai account that can log in with a password.
+You need an Octopai account that can log in with a password.
 
-1. Clone this repository, then install: `uv sync`
-2. Copy `.env.example` to `.env` and fill it in:
-   ```
-   OCTOPAI_URL=https://your-company.octopai.com
-   USERNAME_OCTOPAI=your email
-   PASSWORD_OCTOPAI=your password
-   ```
-3. Check access: `uv run python scripts/check_access.py`
-4. Add the server to your MCP client. For Claude Code:
-   ```
-   claude mcp add octopai -- uv run --directory C:\path\to\octopai-mcp octopai-mcp
-   ```
-   For clients that use a JSON file:
-   ```json
-   {
-     "mcpServers": {
-       "octopai": {
-         "command": "uv",
-         "args": ["run", "--directory", "C:\\path\\to\\octopai-mcp", "octopai-mcp"]
-       }
-     }
-   }
-   ```
+1. Get the files. Use `git clone https://github.com/arsyakaukabi/octopai-mcp`, or **Code > Download ZIP** on GitHub and extract it. Keep the folder: the server runs from it.
+2. Run the installer in that folder:
+   - **Windows:** double-click `install-windows.cmd`
+   - **macOS or Linux:** `sh install.sh`
+3. Answer the questions. The installer tests your login and can add the server to Claude Code. For Claude Desktop, Cursor and others, it prints the settings to copy.
 
-If the login is rejected, the server does not try again, so that the account is not locked. Correct `.env` and restart it.
+It asks before it installs [uv](https://docs.astral.sh/uv/), which manages Python for this project. Your password is saved as plain text in `.env` in this folder and is sent only to your Octopai address.
+
+To change your details, run the installer again.
+
+<details>
+<summary>Install by hand</summary>
+
+1. `uv sync --no-dev`
+2. Copy `.env.example` to `.env` and fill it in.
+3. `claude mcp add --scope user octopai -- uv run --directory /path/to/octopai-mcp octopai-mcp`
+
+</details>
+
+If the login is rejected, the server does not try again, so that the account is not locked. Run the installer again, then restart your MCP client.
 
 ## Tools
 

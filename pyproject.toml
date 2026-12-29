@@ -15,6 +15,7 @@ dependencies = [
 
 [project.scripts]
 octopai-mcp = "octopai_tools.server:main"
+octopai-setup = "octopai_tools.setup:main"
 
 [dependency-groups]
 dev = [
